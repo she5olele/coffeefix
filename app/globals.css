@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* CoffeeFix design tokens: a purple identity.
+   The token families keep their names (espresso = deep plum/primary, cream = light lavender
+   surfaces, copper = violet accent, charcoal = cool neutral ink) so every component keeps working;
+   only the values changed from the original coffee palette to purple. */
+@theme {
+  --font-sans: var(--font-plex), "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --color-espresso-950: #1e0a42;
+  --color-espresso-900: #2e1065;
+  --color-espresso-800: #3b1178;
+  --color-espresso-700: #4c1d95;
+  --color-espresso-600: #5b21b6;
+  --color-espresso-200: #c4b5e8;
+
+  --color-cream-50: #faf7ff;
+  --color-cream-100: #f4edff;
+  --color-cream-200: #e9ddfd;
+  --color-cream-300: #d8c5f9;
+
+  --color-copper-100: #f3e8ff;
+  --color-copper-300: #c084fc;
+  --color-copper-400: #a855f7;
+  --color-copper-500: #9333ea;
+  --color-copper-600: #7e22ce;
+  --color-copper-700: #6b21a8;
+
+  --color-charcoal-900: #1c1824;
+  --color-charcoal-700: #383040;
+  --color-charcoal-500: #6a6177;
+  --color-charcoal-300: #b2a9bf;
+
+  --color-success-600: #2f7a4f;
+  --color-success-50: #eaf5ee;
+  --color-danger-600: #b4372b;
+  --color-danger-50: #fbecea;
+  --color-warning-600: #a36a0f;
+  --color-warning-50: #fbf2e1;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --shadow-card: 0 1px 2px rgb(46 16 101 / 0.06), 0 10px 30px -14px rgb(46 16 101 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(46 16 101 / 0.07), 0 18px 42px -18px rgb(46 16 101 / 0.32);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-cream-50 text-charcoal-900 antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-copper-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-copper-100);
+  }
+  /* Numbers read left-to-right even inside Arabic text */
+  .ltr-nums {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
